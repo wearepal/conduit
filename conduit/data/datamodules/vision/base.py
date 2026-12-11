@@ -25,7 +25,7 @@ class CdtVisionDataModule(CdtDataModule[ImageTransformer, I]):
     root: str | Path = field(kw_only=False)
     train_tf: ImageTform | None = None
     test_tf: ImageTform | None = None
-    norm_values: MeanStd | None = field(default=IMAGENET_STATS, init=False)
+    norm_values: MeanStd | None = field(default_factory=lambda: IMAGENET_STATS, init=False)
 
     @property
     @final
